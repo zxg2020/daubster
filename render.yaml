@@ -1,0 +1,18 @@
+# Render Blueprint: deploy this repository as a Docker Web Service.
+services:
+  - type: web
+    name: cell-therapy-literature-mcp
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: MCP_API_TOKEN
+        generateValue: true
+      - key: NCBI_EMAIL
+        sync: false
+      - key: CROSSREF_MAILTO
+        sync: false
+      - key: HTTP_USER_AGENT
+        value: CellTherapyLiteratureGateway/0.1.2 (Render deployment)
