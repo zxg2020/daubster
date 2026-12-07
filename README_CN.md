@@ -35,7 +35,7 @@ cp .env.example .env
 python server.py
 ```
 
-服务地址为 `http://localhost:10000/mcp`，健康检查为 `http://localhost:8000/health`。MCP请求必须带：
+服务地址为 `http://localhost:10000/mcp`，健康检查为 `http://localhost:10000/health`。MCP请求必须带：
 
 ```http
 Authorization: Bearer <MCP_API_TOKEN>
@@ -130,4 +130,4 @@ pip install -e ".[test]"
 pytest -q
 ```
 
-测试覆盖DOI/PMCID格式验证等本地逻辑；上线前还必须在测试环境完成真实API集成测试、鉴权测试、速率限制测试、容器扫描和MCP工具发现测试。
+当前仓库提供的单元测试覆盖DOI/PMCID格式验证及参数边界；上线前还必须在测试环境完成真实API集成测试、鉴权测试、速率限制测试、容器扫描和MCP工具发现测试。
